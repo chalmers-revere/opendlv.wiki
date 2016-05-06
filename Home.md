@@ -26,4 +26,14 @@ Next, it is required to define the correct bitrate (https://www.peak-system.com/
 
 0x011c would represent 250k.
 
+### Braking with the truck
 
+To brake the truck, one has to send a negative acceleration in the BrakeRequest message.
+
+### Accelerating the truck
+
+To accelerate the truck, one has to send a desired acceleration pedal position as percentage value between 0 and 100.
+
+### Steering the truck
+
+To steer the truck using the delta torque message, the roadwheelangle field needs to be set to 35.535.
