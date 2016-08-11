@@ -26,6 +26,14 @@ Next, it is required to define the correct bitrate (https://www.peak-system.com/
 
 0x011c would represent 250k.
 
+Unloading the device driver:
+
+    rmmod pcan
+
+Loading the device driver:
+
+    modprobe pcan
+
 ### Braking with the truck
 
 To brake the truck, one has to send a negative acceleration in the BrakeRequest message.
