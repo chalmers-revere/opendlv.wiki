@@ -14,17 +14,16 @@ To use the Peak CAN device with [OpenDaVINCI](http://code.opendavinci.org) and O
 
     make clean; make NET=NETDEV_SUPPORT; make install
 
-You can check by running
+Next, it is required to define the correct bitrate (https://www.peak-system.com/fileadmin/media/linux/files/Installation-en_ab6.9.pdf). 
+To set the bitrate to 250k Baud run 
 
-    cat /proc/pcan
+    ip link set can0 type can bitrate 250000
 
-and check if the column "ndev" says "-NA-".
+To check that the setting was applied successfully run
 
-Next, it is required to define the correct bitrate (https://www.peak-system.com/fileadmin/media/linux/files/Installation-en_ab6.9.pdf). Therefore, the parameter "btr" needs to be set in /etc/modprobe.conf (depending on the Linux distribution):
+    ip -details link show can0
 
-    options pcan btr=0x011c
-
-0x011c would represent 250k.
+Also the file `/proc/pcan` can be checked to confirm that the column `ndev` says `can0` and the column `btr` says `0x11c` (which represents 250k).
 
 Unloading the device driver:
 
