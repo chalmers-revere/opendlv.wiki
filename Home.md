@@ -12,7 +12,7 @@ where eno1 is the network interface that shall be used by odsupercomponent.
 
 To use the Peak CAN device with [OpenDaVINCI](http://code.opendavinci.org) and OpenDLV, it is important to disable the NETDEV support (cf. http://www.peak-system.com/fileadmin/media/linux/index.htm):
 
-    make clean; make NET=NO_NETDEV_SUPPORT; make install
+    make clean; make NET=NETDEV_SUPPORT; make install
 
 You can check by running
 
