@@ -24,7 +24,7 @@ To check that the setting is set correctly run
 
     ip -details link show can0
 
-Lastly the file `/proc/pcan` can be checked to confirm that the column `ndev` says `can0` and the column `btr` says `0x11c`.
+Lastly the file `/proc/pcan` can be checked to confirm that the column `ndev` says `canX` and the column `btr` says `0x11c`.
 
 Unloading the device driver:
 
