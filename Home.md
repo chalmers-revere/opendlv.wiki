@@ -4,7 +4,7 @@ Welcome to the opendlv wiki!
 
 If your computing unit provides several network interfaces, it is recommended to specify the route to the UDP multicast network:
 
-    sudo route add 225.0.0.0/24 dev eno1
+    # route add 225.0.0.0/24 dev eno1
 
 where eno1 is the network interface that shall be used by odsupercomponent.
 
@@ -12,27 +12,41 @@ where eno1 is the network interface that shall be used by odsupercomponent.
 
 To use the Peak CAN device with [OpenDaVINCI](http://code.opendavinci.org) and OpenDLV, it is important to disable the NETDEV support (cf. http://www.peak-system.com/fileadmin/media/linux/index.htm):
 
-    make clean; make NET=NETDEV_SUPPORT; make install
+    # make clean; make NET=NETDEV_SUPPORT; make install
 
 Next, it is required to define the correct bitrate (https://www.peak-system.com/fileadmin/media/linux/files/Installation-en_ab6.9.pdf). 
 
-To set the bitrate to 250k Baud make sure that the right value is set in the `/etc/modprobe.d/pcan.conf` file (there should be a line `options pcan bitrate=0x011c`, where `0x011c` represents 250k Baud).
+To set the bitrate to 250k Baud make sure that the right value is set in the `/etc/modprobe.d/pcan.conf` file (there should be a line `options pcan bitrate=0x011c`, where `0x011c` represents 250k Baud and `0x001c` represents 500k Baud).
 
-This means that a command like `ip link set can0 type can bitrate 250000` has no effect, as the pcan.conf file setting will not be overwritten.
+It may be necessary to bring up the network device: 
+
+    # ifconfig canX up
+
+or alternatively 
+
+    # ip link set canX up type can bitrate Y
+
+Where `X` is the socket can device and `Y` the bitrate, for example 250000 or 500000.
+
+In case of too many errors the can bus may enter the "bus-off" state. An automatic bus-off recovery can be enabled by setting the "restart-ms" to a non-zero value:
+
+    # ip link set canX type can restart-ms 100
+
+Please note that a command like `ip link set can0 type can bitrate 250000` has no effect on the bitrate setting, as the pcan.conf file setting will not be overwritten.
 
 To check that the setting is set correctly run
 
-    ip -details link show can0
+    $ ip -details link show can0
 
 Lastly the file `/proc/pcan` can be checked to confirm that the column `ndev` says `canX` and the column `btr` says `0x11c`.
 
 Unloading the device driver:
 
-    rmmod pcan
+    # rmmod pcan
 
 Loading the device driver:
 
-    modprobe pcan
+    # modprobe pcan
 
 ### Braking with the truck
 
