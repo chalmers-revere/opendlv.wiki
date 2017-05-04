@@ -36,7 +36,7 @@ Please note that a command like `ip link set can0 type can bitrate 250000` has n
 
 To check that the setting is set correctly run
 
-    $ ip -details link show can0
+    $ ip -details link show canX
 
 Lastly the file `/proc/pcan` can be checked to confirm that the column `ndev` says `canX` and the column `btr` says `0x11c`.
 
