@@ -20,10 +20,6 @@ To set the bitrate to 250k Baud make sure that the right value is set in the `/e
 
 It may be necessary to bring up the network device: 
 
-    # ifconfig canX up
-
-or alternatively 
-
     # ip link set canX up type can bitrate Y
 
 Where `X` is the socket can device and `Y` the bitrate, for example 250000 or 500000.
